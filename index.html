@@ -18,31 +18,56 @@
       margin: 0;
       padding: 20px;
       text-align: center;
+      box-sizing: border-box;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
     .btn {
+      display: inline-block;
+      text-decoration: none;
       background-color: var(--tg-theme-button-color, #2481cc);
       color: var(--tg-theme-button-text-color, #ffffff);
-      border: none;
       border-radius: 12px;
       padding: 16px 28px;
       font-size: 16px;
       font-weight: 600;
       cursor: pointer;
       margin-top: 20px;
+      transition: opacity 0.2s;
+    }
+    .btn:active {
+      opacity: 0.8;
     }
   </style>
 </head>
 <body>
-  <h2>Закрытый канал</h2>
+  <!-- Картинка: можете заменить ссылку в src на свою -->
+  <img class="avatar" src="..." alt="Канал">
+  
+  <h2>Закрытый канал "Магия как она есть"</h2>
   <p>Нажмите кнопку ниже, чтобы перейти по ссылке и подать заявку на вступление.</p>
-  <button class="btn" onclick="openChannel()">Запрос на добавление в группу</button>
+  
+  <!-- Вставьте вашу пригласительную ссылку вместо https://t.me -->
+  <a class="btn" id="joinBtn" href="https://t.me/+hQoKdh-7K9JkMzAy">
+    Запрос на добавление в группу
+  </a>
 
   <script>
     const tg = window.Telegram.WebApp;
     tg.ready();
-    function openChannel() {
-      tg.openTelegramLink("https://t.me/+hQoKdh-7K9JkMzAy");
-    }
+    document.getElementById('joinBtn').addEventListener('click', function(e) {
+      if (tg.initData) {
+        e.preventDefault();
+        tg.openTelegramLink(this.href);
+      }
+    });
   </script>
 </body>
 </html>
+   
